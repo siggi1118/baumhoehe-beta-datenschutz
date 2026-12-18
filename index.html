@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; color: #202820; background: #fff; font: 1rem/1.65 system-ui, sans-serif; }
-    main { max-width: 74ch; margin-inline: auto; padding: clamp(1.25rem, 5vw, 3.5rem); }
+    main { max-width: 74ch; margin-inline: auto; padding: clamp(1.25rem, 5vw, 3.5rem); hyphens: auto; overflow-wrap: anywhere; }
     h1, h2 { color: #193829; line-height: 1.25; }
     h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin-block: 0 0.5rem; }
     h2 { font-size: 1.35rem; margin-block: 1.9em 0.55em; }
@@ -22,7 +22,7 @@
 <body>
 <main>
   <h1>Datenschutzerklärung für Baumhöhe Beta</h1>
-  <p class="date">Stand <time datetime="2026-11-19">19. November 2026</time></p>
+  <p class="date">Fassung für Baumhöhe Beta 0.2.5-beta.5 · Stand <time datetime="2026-12-18">18. Dezember 2026</time></p>
   <h2>Verantwortlicher und Kontakt</h2>
   <p>Verantwortlich für Baumhöhe Beta ist <strong>Robin Siegert</strong>. Bei Datenschutzfragen und zur Ausübung deiner Rechte erreichst du mich unter <a href="mailto:siggi1118@googlemail.com">siggi1118@googlemail.com</a>.</p>
   <h2>Teilnahme am internen Test</h2>
@@ -34,12 +34,16 @@
   <p>In <strong>„Meine Messungen“</strong> kannst du einzelne Ergebnisse oder die gesamte Historie löschen. Öffne für ein einzelnes Ergebnis den Eintrag und wähle <strong>„Diese Messung löschen“</strong>. Für alle Einträge wähle am Ende der Liste <strong>„Gesamte Historie löschen“</strong>. Die App fragt jeweils nach einer Bestätigung. Bereits für den freiwilligen Testbericht gesammelte Versuche bleiben für den Bericht gespeichert und lassen sich dort zusätzlich löschen.</p>
   <p>Um eine bekannte Höhe für ein Objekt zu entfernen, öffne das Ergebnis, wähle <strong>„Bekannte Höhe ändern“</strong>, leere das Feld und speichere. Das gilt auch für die Wiederholungen desselben Objekts. Über <strong>App-Info → Speicher → Daten löschen</strong> oder eine vollständige Deinstallation kannst du sämtliche lokalen Daten und Einstellungen dieser App entfernen. <a href="https://support.google.com/android/answer/15728899">Android-Hilfe zum App-Speicher</a> · <a href="https://developer.android.com/training/data-storage/app-specific">Android-Dokumentation zum App-Speicher</a></p>
   <h2>Freiwilliger Testbericht</h2>
-  <p>Die zusätzliche Sammlung für den Testbericht ist bei der Erstinstallation ausgeschaltet. Wenn du sie vor einer Messung einschaltest, kann die App ergänzende Angaben zu abgeschlossenen und abgebrochenen Versuchen auf dem Gerät speichern. Wenn du Daten teilen möchtest, wählst du die Versuche aus und kannst die Datei vor dem Versand ansehen. Ein Bericht kann mehrere Versuche zusammenfassen.</p>
-  <p>Der Bericht enthält:</p>
+  <p>Bei der Erstinstallation ist der freiwillige Testbericht ausgeschaltet. Wenn du ihn vor einer Messung einschaltest, speichert die App auf deinem Gerät zusätzliche Angaben zu abgeschlossenen und abgebrochenen Versuchen. Du wählst selbst aus, welche Versuche du in einer Datei zusammenfassen möchtest. Du kannst die Datei vor dem Versand ansehen. Die App verschickt sie nicht automatisch.</p>
+  <p>Ab Version 0.2.5-beta.5 kann dich die App warnen, wenn sich der geschätzte Abstand plötzlich stark ändert. Die Warnung unterbricht die Messung nicht und verändert keine Messwerte. Sie allein belegt keinen Messfehler. Die Prüfung läuft auf deinem Gerät, auch wenn der Testbericht ausgeschaltet ist. In diesem Fall speichert die App keine Angaben zu den Sprüngen über den laufenden Versuch hinaus.</p>
+  <p>War der Testbericht vor dem Update auf Beta.5 eingeschaltet, wählst du vor der nächsten Messung einmal neu zwischen „Mit Bericht“ und „Ohne Bericht“. Das gilt auch, wenn du eine Messung wiederholst. Mit „Zurück“ lässt du die Entscheidung offen. Erst wenn du „Mit Bericht“ wählst oder die Aufzeichnung in den Messoptionen wieder einschaltest, sammelt die App neue Berichtsdaten.</p>
+  <p>War die Aufzeichnung ausgeschaltet, bleibt sie aus. Du kannst deine Wahl jederzeit in den Messoptionen ändern. Bereits gesammelte Versuche bleiben erhalten. Die App ergänzt sie nicht nachträglich um Angaben zu Abstandssprüngen.</p>
+  <p>Je nach Versuch enthält der Bericht folgende Angaben.</p>
   <ul>
     <li>dein Handymodell, Android-Version und API-Stufe, die App-Version beim Export und einen freiwilligen Kommentar für die gesamte Datei</li>
     <li>pro ausgewähltem Versuch die Reihenfolge, eine lokale Objektkennung zum Gruppieren von Wiederholungen, die App-Version, den Status, den letzten Messschritt, den Abschluss- oder Abbruchgrund und gegebenenfalls die bekannte Höhe</li>
     <li>bei erfolgreichen Messungen die berechnete Höhe, die horizontalen Abstände und Höhenwinkel bei Fuß und Spitze sowie die vertikale Änderung der Kameraposition</li>
+    <li>bei Abstandssprüngen den Messschritt, in dem der Sprung auftrat, und die geschätzten horizontalen Abstände in Metern vor dem Sprung und bei seiner Bestätigung durch die App. Der Bericht enthält pro ausgewähltem Versuch höchstens die letzten 32 bestätigten Sprünge. Das gilt auch für abgebrochene Versuche.</li>
     <li>Angaben zu den Kontrollbildern und zur Bedienung, etwa ob du eine Zielmarke verschoben oder neu anvisiert hast</li>
     <li>bei einer Trackingpause Angaben zum Ausgang der letzten Pause und zum Zustand der Kameraortung und des Nullpunkts. Soweit aktuell verfügbar, kommen die Anzahl sichtbarer Merkmalspunkte, die Belegung eines 3×3-Bildrasters und das Alter der Stichprobe hinzu</li>
   </ul>
